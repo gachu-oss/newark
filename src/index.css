@@ -1,0 +1,322 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------
+   Newark Frontiers — Design System
+   Brand colours: navy (primary-*) and gold (secondary-*).
+------------------------------------------------------------------- */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-[#f6f7fb] text-slate-800;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-secondary-400 text-primary-900;
+  }
+
+  /* Slim, on-brand scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(10, 29, 63, 0.25) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: rgba(10, 29, 63, 0.22);
+    border-radius: 999px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-secondary-400 ring-offset-2 ring-offset-white;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply max-w-7xl mx-auto px-5 sm:px-6 lg:px-8;
+  }
+
+  /* ---------------- Buttons ---------------- */
+  .btn,
+  .btn-primary,
+  .btn-gold,
+  .btn-secondary,
+  .btn-outline-white,
+  .btn-ghost,
+  .btn-light {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 ease-out select-none disabled:cursor-not-allowed disabled:opacity-60 active:scale-[0.98];
+  }
+
+  .btn-primary {
+    @apply bg-primary-500 text-white hover:bg-primary-700 hover:-translate-y-0.5;
+    box-shadow: 0 10px 30px -12px rgba(10, 29, 63, 0.7);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 18px 40px -14px rgba(10, 29, 63, 0.8);
+  }
+
+  .btn-gold {
+    @apply bg-gradient-to-br from-secondary-300 via-secondary-400 to-secondary-500 text-primary-900 font-bold hover:-translate-y-0.5 hover:brightness-105;
+    box-shadow: 0 10px 30px -10px rgba(210, 180, 30, 0.75);
+  }
+  .btn-gold:hover {
+    box-shadow: 0 18px 44px -12px rgba(210, 180, 30, 0.9);
+  }
+
+  .btn-secondary {
+    @apply border border-secondary-500 text-secondary-600 hover:bg-secondary-500 hover:text-primary-900;
+  }
+
+  .btn-outline-white {
+    @apply border border-white/25 bg-white/[0.06] text-white backdrop-blur-md hover:bg-white hover:text-primary-900 hover:border-white;
+  }
+
+  .btn-ghost {
+    @apply border border-slate-200 bg-white text-primary-500 shadow-soft hover:border-primary-200 hover:bg-primary-50 hover:-translate-y-0.5;
+  }
+
+  .btn-light {
+    @apply bg-white text-primary-500 shadow-soft hover:-translate-y-0.5 hover:shadow-lift;
+  }
+
+  /* ---------------- Typography helpers ---------------- */
+  .section-title {
+    @apply font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-primary-500 sm:text-4xl lg:text-[2.75rem];
+  }
+
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-secondary-200 via-secondary-400 to-secondary-500 bg-clip-text text-transparent;
+  }
+
+  /* ---------------- Surfaces ---------------- */
+  .card {
+    @apply rounded-3xl border border-slate-200/70 bg-white shadow-soft;
+  }
+
+  .card-hover {
+    @apply transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-lift hover:border-slate-200;
+  }
+
+  .card-dark {
+    @apply rounded-3xl border border-white/10 bg-white/[0.04] shadow-inner-line backdrop-blur-xl;
+  }
+
+  .glass {
+    @apply border border-white/60 bg-white/70 backdrop-blur-xl shadow-lift;
+  }
+
+  .glass-dark {
+    @apply border border-white/10 bg-primary-900/55 backdrop-blur-xl shadow-inner-line;
+  }
+
+  .icon-tile {
+    @apply flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl bg-primary-500 text-secondary-400;
+    box-shadow: 0 10px 24px -12px rgba(10, 29, 63, 0.9);
+  }
+
+  .icon-tile-light {
+    @apply flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl bg-secondary-50 text-secondary-700 ring-1 ring-secondary-500/20;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-600;
+  }
+
+  /* ---------------- Forms ---------------- */
+  .field-label {
+    @apply mb-1.5 block text-[13px] font-semibold text-slate-700;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 transition-all duration-200 hover:border-slate-300 focus:border-primary-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary-500/10;
+  }
+
+  .field-dark {
+    @apply w-full rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3 text-sm text-white placeholder:text-slate-400 transition-all duration-200 focus:border-secondary-400/60 focus:outline-none focus:ring-4 focus:ring-secondary-400/15;
+  }
+
+  /* Segmented control (tabs) */
+  .segmented {
+    @apply inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white p-1 shadow-soft;
+  }
+
+  .segmented-item {
+    @apply inline-flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold text-slate-600 transition-all duration-300 hover:text-primary-500;
+  }
+
+  .segmented-item-active {
+    @apply bg-primary-500 text-white hover:text-white;
+    box-shadow: 0 8px 20px -10px rgba(10, 29, 63, 0.9);
+  }
+
+  /* Animated link underline */
+  .link-underline {
+    @apply relative;
+  }
+
+  .link-underline::after {
+    content: '';
+    @apply absolute -bottom-0.5 left-0 h-px w-full origin-right scale-x-0 bg-current transition-transform duration-300;
+  }
+
+  .link-underline:hover::after {
+    @apply origin-left scale-x-100;
+  }
+}
+
+@layer utilities {
+
+  /* Navy mesh background used for dark heroes / bands */
+  .bg-mesh-navy {
+    background-color: #02091d;
+    background-image:
+      radial-gradient(60% 50% at 85% 0%, rgba(210, 180, 30, 0.18) 0%, transparent 60%),
+      radial-gradient(50% 60% at 0% 100%, rgba(77, 92, 125, 0.35) 0%, transparent 60%),
+      radial-gradient(80% 80% at 50% 50%, #0a1d3f 0%, #02091d 100%);
+  }
+
+  /* Subtle grid lines */
+  .bg-grid {
+    background-image: none;
+  }
+
+  .bg-grid-light {
+    background-image: none;
+  }
+
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+  }
+
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ---------------- Scroll reveal ---------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------------- Range sliders ---------------- */
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  background: linear-gradient(to right,
+      #0a1d3f 0%,
+      #0a1d3f var(--fill, 50%),
+      #e2e8f0 var(--fill, 50%),
+      #e2e8f0 100%);
+}
+
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 22px;
+  width: 22px;
+  border-radius: 999px;
+  background: #e6c900;
+  border: 4px solid #fff;
+  box-shadow: 0 0 0 1px rgba(10, 29, 63, 0.15), 0 6px 14px -4px rgba(10, 29, 63, 0.5);
+  transition: transform 0.2s ease;
+}
+
+.range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+.range::-moz-range-thumb {
+  height: 16px;
+  width: 16px;
+  border-radius: 999px;
+  background: #e6c900;
+  border: 4px solid #fff;
+  box-shadow: 0 0 0 1px rgba(10, 29, 63, 0.15), 0 6px 14px -4px rgba(10, 29, 63, 0.5);
+}
+
+/* ---------------- Marquee ---------------- */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .animate-marquee,
+  .animate-float,
+  .animate-float-slow,
+  .animate-ken-burns {
+    animation: none;
+  }
+}
